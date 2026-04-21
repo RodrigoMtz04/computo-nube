@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - AWS App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Catálogo de Productos</h1>
+            <p>Aplicación web con AWS RDS MySQL y S3</p>
+        </header>
+
+        <div class="content">
+            <!-- Formulario para agregar producto -->
+            <section class="form-section">
+                <h2>Agregar Nuevo Producto</h2>
+                <form id="productForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precio">Precio:</label>
+                        <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagen">Imagen:</label>
+                        <input type="file" id="imagen" name="imagen" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Agregar Producto</button>
+                </form>
+            </section>
+
+            <!-- Lista de productos -->
+            <section class="products-section">
+                <h2>Productos Disponibles</h2>
+                <div id="productsList" class="products-grid">
+                    <p>Cargando productos...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
