@@ -240,8 +240,10 @@ const PORT = process.env.PORT || 3000;
 
 async function startServer() {
   await initDatabase();
-  app.listen(PORT, () => {
-    console.log(`Servidor ejecutándose en puerto ${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor ejecutándose en http://0.0.0.0:${PORT}`);
+    console.log(`Acceso local: http://localhost:${PORT}`);
+    console.log(`Acceso remoto: http://3.14.150.191:${PORT}`);
   });
 }
 
